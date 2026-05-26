@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoteSphere Mobile Voting System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel" aria-label="Mobile voting introduction">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark">VS</span>
+          <span>VoteSphere</span>
+        </div>
+        <button class="icon-button" id="voiceGuideButton" type="button" aria-label="Toggle voice guidance">
+          <span aria-hidden="true">VG</span>
+        </button>
+      </nav>
+
+      <div class="hero-content">
+        <p class="eyebrow">Mobile Voting System</p>
+        <h1>The Future of Elections</h1>
+        <p class="hero-copy">
+          Secure smartphone voting with OTP verification, biometric confirmation,
+          encrypted ballots, and real-time turnout insights.
+        </p>
+      </div>
+
+      <div class="phone-stage" aria-hidden="true">
+        <div class="phone-frame">
+          <div class="phone-camera"></div>
+          <div class="phone-screen">
+            <div class="vote-card-mini">
+              <span class="pulse-dot"></span>
+              <strong>Election Live</strong>
+              <p>Verified voters can cast one encrypted vote.</p>
+            </div>
+            <div class="mini-chart">
+              <span style="height: 74%"></span>
+              <span style="height: 48%"></span>
+              <span style="height: 86%"></span>
+              <span style="height: 62%"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-panel" aria-label="Voting application">
+      <div class="status-strip">
+        <div>
+          <span class="status-label">System Status</span>
+          <strong>Encrypted and Ready</strong>
+        </div>
+        <span class="secure-pill">256-bit protection</span>
+      </div>
+
+      <div class="stepper" aria-label="Voting progress">
+        <span class="step active" data-step-dot="login">1</span>
+        <span class="step" data-step-dot="otp">2</span>
+        <span class="step" data-step-dot="bio">3</span>
+        <span class="step" data-step-dot="vote">4</span>
+      </div>
+
+      <section class="screen active" id="loginScreen">
+        <p class="section-kicker">Step 1</p>
+        <h2>Enter Mobile Number</h2>
+        <p class="muted">A one-time password will be generated for secure voter login.</p>
+
+        <form id="phoneForm" class="form-stack">
+          <label for="phoneNumber">Mobile number</label>
+          <div class="phone-input">
+            <span>+91</span>
+            <input id="phoneNumber" name="phoneNumber" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required>
+          </div>
+          <p class="error-text" id="phoneError" role="alert"></p>
+          <button class="primary-button" type="submit">Send OTP</button>
+        </form>
+      </section>
+
+      <section class="screen" id="otpScreen">
+        <p class="section-kicker">Step 2</p>
+        <h2>Verify OTP</h2>
+        <p class="muted">OTP sent to <strong id="maskedPhone"></strong>. Enter the code received by SMS.</p>
+
+        <form id="otpForm" class="form-stack">
+          <label for="otpCode">Enter 6-digit OTP</label>
+          <input id="otpCode" name="otpCode" class="single-input" type="tel" inputmode="numeric" maxlength="6" placeholder="000000" required>
+          <p class="error-text" id="otpError" role="alert"></p>
+          <button class="primary-button" type="submit">Verify OTP</button>
+          <button class="text-button" id="resendButton" type="button">Resend OTP</button>
+        </form>
+      </section>
+
+      <section class="screen" id="biometricScreen">
+        <p class="section-kicker">Step 3</p>
+        <h2>Biometric Confirmation</h2>
+        <p class="muted">Use fingerprint or face verification before opening the ballot.</p>
+        <button class="biometric-button" id="biometricButton" type="button" aria-label="Verify biometric">
+          <span class="fingerprint" aria-hidden="true"></span>
+        </button>
+        <p class="success-text" id="bioStatus"></p>
+      </section>
+
+      <section class="screen" id="voteScreen">
+        <p class="section-kicker">Step 4</p>
+        <h2>Cast Your Vote</h2>
+        <p class="muted">Choose one candidate. Your vote is encrypted and locked after submission.</p>
+
+        <div class="candidate-list" id="candidateList"></div>
+        <p class="error-text" id="voteError" role="alert"></p>
+        <button class="primary-button" id="castVoteButton" type="button">Cast Encrypted Vote</button>
+      </section>
+
+      <section class="screen" id="doneScreen">
+        <div class="success-badge">OK</div>
+        <h2>Vote Submitted</h2>
+        <p class="muted">Your encrypted vote has been recorded. A tamper-proof receipt was generated.</p>
+        <div class="receipt" id="receiptBox"></div>
+        <button class="secondary-button" id="newVoteButton" type="button">Start New Vote</button>
+      </section>
+    </section>
+
+    <aside class="insight-panel" aria-label="Election insights">
+      <div class="dashboard-card">
+        <div class="card-title-row">
+          <h2>Live Turnout</h2>
+          <span id="turnoutPercent">72%</span>
+        </div>
+        <div class="progress-track">
+          <span id="turnoutBar"></span>
+        </div>
+        <div class="stats-grid">
+          <div>
+            <span>Verified</span>
+            <strong id="verifiedCount">18,420</strong>
+          </div>
+          <div>
+            <span>Votes Cast</span>
+            <strong id="votesCount">13,262</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article>
+          <span>OTP + Biometrics</span>
+          <p>Double security prevents unauthorized voting.</p>
+        </article>
+        <article>
+          <span>Blockchain Ledger</span>
+          <p>Each ballot receives a tamper-evident receipt.</p>
+        </article>
+        <article>
+          <span>Offline Sync</span>
+          <p>Low-network voters can sync when signal returns.</p>
+        </article>
+        <article>
+          <span>AI Fraud Alerts</span>
+          <p>Suspicious voting patterns are highlighted fast.</p>
+        </article>
+      </div>
+
+      <blockquote>
+        &ldquo;Our project combines security, accessibility, and advanced technology like blockchain to make mobile voting reliable and future-ready.&rdquo;
+      </blockquote>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
